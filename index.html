@@ -435,6 +435,30 @@ body.reading .mcta{transform:translateY(110%)!important}
 @media (max-width:899px){.faq details::after{inset:0 -14px}}
 @media (prefers-reduced-motion:reduce){.veil,.faq details,.faq details::after{transition:none}}
 
+/* ---- packs: the chosen one in the light ---- */
+.plan{cursor:pointer;transition:outline-color .25s ease,filter .45s ease,color .35s ease,background-color .45s ease}
+.plan::after{content:"";position:absolute;z-index:-1;inset:-1px;border-radius:inherit;background:linear-gradient(155deg,#1f8a6b,#146350 46%,#0f4a3a);box-shadow:0 50px 80px -34px rgba(10,60,46,.75),inset 0 1px 0 rgba(255,255,255,.2);opacity:0;transition:opacity .4s ease;pointer-events:none}
+.plan.on{color:#fff;outline-color:transparent}.plan.on::after{opacity:1}
+.plan.on .badge{color:#fff;opacity:.9}.plan.on .monthly{border-color:rgba(255,255,255,.45)}.plan.on summary{text-decoration-color:rgba(255,255,255,.6)}
+.plan.on .btn,.plan.on:not(.rec) .btn:hover{background:#fff;color:var(--dark);border-color:#fff}.plan.on .btn::before{background:#DDE8CF}
+@supports (corner-shape:squircle){.plan::after{corner-shape:squircle}}
+.picked .plan:not(.on){filter:blur(5px);background-color:#fff;color:var(--dark);border-color:rgba(149,177,128,.55)}
+#tarifs h2,#tarifs .lead,#tarifs .terms,#tarifs .review{transition:filter .45s ease}
+.picked h2,.picked .lead,.picked .terms,.picked .review{filter:blur(6px)}
+@media (prefers-reduced-motion:reduce){.plan,.plan::after{transition:none}}
+
+/* ---- phones: lighter effects, same look ---- */
+@media (max-width:899px){
+ .lite .plan{opacity:0;transform:translate3d(0,70px,0) rotate(1.2deg);transition:transform .7s var(--ease),opacity .5s ease}.lite .plan.seen{opacity:1;transform:none}
+ .lite .plan.seen.on{transform:scale(1.035)}.lite.picked .plan.seen:not(.on){filter:blur(5px);transform:scale(.9) rotate(var(--t,0deg))}
+ .lite #sea{animation:sway 9s ease-in-out infinite alternate}@keyframes sway{from{transform:translate3d(-1.5%,0,0) scale(1.06,1)}to{transform:translate3d(1.5%,5px,0) scale(1.06,1.05)}}
+ .faq details{transition:none}
+ #tarifs h2,#tarifs .lead,#tarifs .terms,#tarifs .review{transition:none}
+ .veil{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition-duration:.3s}
+ .faq details{contain:layout style}
+ .mag,.phone,.obj:not(.see){will-change:auto}
+}
+
 /* ---- phone sticky CTA ---- */
 .mcta{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(21,67,56,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(149,177,128,.35);transform:translateY(110%);transition:transform .6s var(--ease)}
 .mcta.show{transform:none}
@@ -852,20 +876,19 @@ const nav = $('nav'), prog = $('prog'), mcta = $('mcta');
 const pars = [...document.querySelectorAll('[data-par]')];
 const hero = $('top'), contact = $('contact');
 let smooth = scrollY, lastY = scrollY, running = false;
+let geo = null; const measure = () => { const s = scrollY, vh = innerHeight; geo = {vh, max: document.documentElement.scrollHeight - vh, hero: hero.offsetHeight, contact: contact.getBoundingClientRect().top + s, pars: pars.map(el => { const r = el.parentElement.getBoundingClientRect(); return {el, k: parseFloat(el.dataset.par), mid: r.top + s + r.height / 2}; })}; };
+let navState = '', barState = null;
 function update(){
- const y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+ if (!geo) measure(); const y = scrollY, {vh, max} = geo;
  smooth += (y - smooth) * (reduce ? 1 : .1);
  prog.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
- nav.classList.toggle('solid', y > 30);
- if (y > lastY + 6 && y > 600) nav.classList.add('away'); else if (y < lastY - 6 || y < 600) nav.classList.remove('away');
- lastY = y;
- const cTop = contact.getBoundingClientRect().top;
- mcta.classList.toggle('show', y > hero.offsetHeight * .75 && cTop > vh * .9);
- if (!reduce) {
-  pars.forEach(el => { const r = el.parentElement.getBoundingClientRect(); const k = parseFloat(el.dataset.par); el.style.transform = 'translate3d(0,' + ((r.top + r.height / 2 - vh / 2) * k).toFixed(1) + 'px,0)'; });
- }
+ const solid = y > 30, away = y > lastY + 6 && y > 600 ? true : y < lastY - 6 || y < 600 ? false : navState.endsWith('1'), ns = (solid ? '1' : '0') + (away ? '1' : '0');
+ if (ns !== navState) { navState = ns; nav.classList.toggle('solid', solid); nav.classList.toggle('away', away); }
+ lastY = y; const bar = y > geo.hero * .75 && geo.contact - y > vh * .9; if (bar !== barState) { barState = bar; mcta.classList.toggle('show', bar); }
+ if (!reduce) geo.pars.forEach(p => { const m = p.mid - y; if (m > -vh && m < vh * 2) p.el.style.transform = 'translate3d(0,' + ((m - vh / 2) * p.k).toFixed(1) + 'px,0)'; });
  if (Math.abs(y - smooth) > .5) requestAnimationFrame(update); else running = false;
 }
+new ResizeObserver(() => { geo = null; }).observe(document.body); addEventListener('resize', () => { geo = null; });
 const kick = () => { if (!running) { running = true; requestAnimationFrame(update); } };
 addEventListener('scroll', kick, {passive: true}); addEventListener('resize', kick); kick();
 
@@ -904,9 +927,10 @@ document.addEventListener('click', e => {
  const all = [...document.querySelectorAll('.faq details')], veil = document.createElement('div'), ease = 'cubic-bezier(.16,1,.3,1)'; let cur = null;
  veil.className = 'veil'; veil.setAttribute('aria-hidden', 'true'); document.body.append(veil);
  const P = d => d.querySelector('p'), stop = d => P(d).getAnimations().forEach(a => a.cancel());
- const shut = d => { d.classList.remove('lit'); if (cur === d) { cur = null; veil.classList.remove('on'); document.body.classList.remove('reading'); } const p = P(d), h = p.offsetHeight; stop(d); if (reduce || !p.animate) { d.open = false; return; }
+ const shut = d => { d.classList.remove('lit'); if (cur === d) { cur = null; veil.classList.remove('on'); document.body.classList.remove('reading'); } const p = P(d); stop(d); if (reduce || !p.animate || innerWidth < 900) { d.open = false; return; } const h = p.offsetHeight;
   const a = p.animate([{height: h + 'px', opacity: 1}, {height: '0px', opacity: 0, paddingBottom: '0px'}], {duration: 380, easing: ease, fill: 'forwards'}); setTimeout(() => { if (cur !== d) { d.open = false; stop(d); } }, 390); };
  const show = d => { if (cur && cur !== d) shut(cur); cur = d; stop(d); d.open = true; d.classList.add('lit'); veil.classList.add('on'); document.body.classList.add('reading'); const p = P(d); if (reduce || !p.animate) return;
+  if (innerWidth < 900) { p.animate([{opacity: 0, transform: 'translateY(-10px)'}, {opacity: 1, transform: 'none'}], {duration: 380, easing: ease}); return; }
   p.animate([{height: '0px', opacity: 0, paddingBottom: '0px'}, {height: p.offsetHeight + 'px', opacity: 1}], {duration: 560, easing: ease}); };
  all.forEach(d => d.querySelector('summary').addEventListener('click', e => { e.preventDefault(); if (cur === d) shut(d); else show(d); }));
  document.addEventListener('click', e => { if (cur && !cur.contains(e.target) && !e.target.closest('.faq summary')) { e.preventDefault(); e.stopPropagation(); shut(cur); } }, true); // a click on the blurred part only closes the card
@@ -979,13 +1003,14 @@ setLang(q === 'en' || q === 'fr' ? q : saved === 'en' ? 'en' : 'fr');
 (() => {
  const size = innerWidth >= 900 && devicePixelRatio * innerWidth > 900 ? 'l' : 's';
  const L = [...document.querySelectorAll('.obj')].map((el, i) => ({el, pic: el.querySelector('i'), n: el.dataset.obj, f: 9, sh: -1, y: 0, vy: 0, r: 0, vr: 0, kick: 0, see: false, src: '', side: i % 2 ? 1 : -1}));
- let raf = 0, last = 0, lastS = scrollY, wind = 0;
+ let raf = 0, last = 0, lastS = scrollY, wind = 0, placed = false; new ResizeObserver(() => { placed = false; }).observe(document.body);
  function load(o){ const src = 'assets/3d-' + o.n + (o.n === 'sign' && lang === 'en' ? '-en' : '') + '-' + size + '.webp'; if (o.src === src) return; o.src = src; const im = new Image(); im.onload = () => { if (o.src === src) o.pic.style.backgroundImage = 'url(' + src + ')'; }; im.src = src; }
  function show(o){ const n = Math.max(0, Math.min(19, Math.round(o.f))); if (n !== o.sh) { o.sh = n; o.pic.style.backgroundPosition = (n % 5) * 25 + '% ' + (n / 5 | 0) * 100 / 3 + '%'; } }
  function loop(now){
   const d = Math.max(0, Math.min(.05, (now - last) / 1000 || .016)), s = scrollY, vh = innerHeight; last = now; let moving = false;
   wind += (Math.max(-1, Math.min(1, (s - lastS) / 45)) - wind) * (1 - Math.exp(-d * 9)); lastS = s;
-  L.forEach(o => { if (!o.see) return; const r = o.el.parentElement.getBoundingClientRect(), p = (r.top + r.height / 2) / vh, k = 1 - Math.max(-.1, Math.min(1.1, p));
+  if (!placed) { L.forEach(o => { const r = o.el.parentElement.getBoundingClientRect(); o.mid = r.top + s + r.height / 2; }); placed = true; }
+  L.forEach(o => { if (!o.see) return; const p = (o.mid - s) / vh, k = 1 - Math.max(-.1, Math.min(1.1, p));
    o.kick *= Math.exp(-d * 1.6); const want = k * 21 - 1 + Math.sin(o.kick * 5) * 6 * Math.min(1, o.kick), df = Math.max(0, Math.min(19, want)) - o.f; o.f += df * (1 - Math.exp(-d * 7));
    const h = d / 2; for (let i = 0; i < 2; i++) { o.vy += ((wind * -34 - o.y) * 70 - o.vy * 9) * h; o.y += o.vy * h; o.vr += ((wind * 9 * o.side - o.r) * 60 - o.vr * 7) * h; o.r += o.vr * h; }
    if (!(Math.abs(o.y) < 200 && Math.abs(o.r) < 60 && Math.abs(o.f) < 40)) { o.y = o.vy = o.r = o.vr = o.kick = 0; o.f = 9; } // never lost, whatever happens
@@ -1003,9 +1028,9 @@ setLang(q === 'en' || q === 'fr' ? q : saved === 'en' ? 'en' : 'fr');
 // ---- flying price cards over a liquid surface ----
 (() => {
  const cards = [...document.querySelectorAll('.plan')], cv = $('sea'), g = cv.getContext('2d'), N = 60, hh = new Float32Array(N), vv = new Float32Array(N);
- let W = 0, H = 170, t = 0, last = 0, on = false, raf = 0, lastS = scrollY, wind = 0, px = null, pick = -1;
+ let tick = 0, W = 0, H = 170, t = 0, last = 0, on = false, raf = 0, lastS = scrollY, wind = 0, px = null, pick = -1;
  const wide = () => innerWidth >= 900;
- const S = cards.map((el, i) => ({el, i, y: 260, vy: 0, rx: 24, vrx: 0, ry: (i - 1) * -34, vry: 0, z: .9, vz: 0, tx: 0, ty: 0, hot: false, on: false, wait: 0}));
+ const S = cards.map((el, i) => ({el, i, y: 260, vy: 0, x: 0, vx: 0, rz: 0, vrz: 0, dy: 0, vdy: 0, rx: 24, vrx: 0, ry: (i - 1) * -34, vry: 0, z: .9, vz: 0, tx: 0, ty: 0, hot: false, on: false, wait: 0}));
  const spring = (s, k, v, to, K, C, dt) => { s[v] += ((to - s[k]) * K - s[v] * C) * dt; s[k] += s[v] * dt; };
  const push = (x, f) => { const c = x * (N - 1); for (let i = Math.max(1, c - 8 | 0); i < Math.min(N - 1, c + 8); i++) vv[i] += f * Math.exp(-((i - c) ** 2) / 12); };
  function fit(){ W = cv.clientWidth; const d = wide() ? Math.min(2, devicePixelRatio || 1) : 1; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
@@ -1015,12 +1040,15 @@ setLang(q === 'en' || q === 'fr' ? q : saved === 'en' ? 'en' : 'fr');
   for (let i = 1; i < N - 1; i++) hh[i] += vv[i] * dt;
   S.forEach(c => {
    if (!c.on) return; if (c.wait > 0) { c.wait -= dt; return; }
+   if (!wide() && pick >= 0 && c.i !== pick && Math.abs(c.z - .9) < .002 && Math.abs(c.vz) < .01) return; // phone: a blurred card rests
    const calm = c.hot || c.i === pick ? .25 : 1, amp = wide() ? 9 : 5, was = c.y;
    spring(c, 'y', 'vy', Math.sin(t * 1.1 + c.i * 1.9) * amp * calm - (c.hot ? 14 : c.i === pick ? 10 : 0), 38, 8.5, dt);
    spring(c, 'rx', 'vrx', c.hot ? c.tx : Math.sin(t * .8 + c.i * 1.3) * 1.6 * calm - wind * 7, 60, 9, dt);
    spring(c, 'ry', 'vry', c.hot ? c.ty : Math.sin(t * .7 + c.i * 2.1) * 2.4 * calm + (wide() ? (1 - c.i) * 5 : wind * (c.i % 2 ? 5 : -5)), 60, 9, dt);
-   spring(c, 'z', 'vz', c.i === pick ? 1.03 : 1, 90, 12, dt);
-   c.el.style.transform = 'translate3d(0,' + c.y.toFixed(2) + 'px,0) rotateX(' + c.rx.toFixed(2) + 'deg) rotateY(' + c.ry.toFixed(2) + 'deg) scale(' + c.z.toFixed(4) + ')';
+   const far = pick < 0 ? 0 : c.i - pick, side = Math.sign(far), two = Math.abs(far) > 1, big = wide();
+   spring(c, 'z', 'vz', pick < 0 ? 1 : !far ? (big ? 1.13 : 1.035) : big ? (two ? .78 : .85) : .9, 70, 11, dt);
+   spring(c, 'x', 'vx', !far || !big ? 0 : -side * (two ? .62 : .16) * c.el.offsetWidth, 60, 11, dt); spring(c, 'rz', 'vrz', side * (big ? (two ? 11 : 6.5) : 1.6), 60, 10, dt); spring(c, 'dy', 'vdy', !far || !big ? 0 : two ? 46 : 22, 60, 11, dt);
+   c.el.style.transform = 'translate3d(' + c.x.toFixed(1) + 'px,' + (c.y + c.dy).toFixed(2) + 'px,0) rotateZ(' + c.rz.toFixed(2) + 'deg) rotateX(' + c.rx.toFixed(2) + 'deg) rotateY(' + c.ry.toFixed(2) + 'deg) scale(' + c.z.toFixed(4) + ')';
    if (c.el.style.opacity !== '1') c.el.style.opacity = Math.min(1, Math.max(0, 1 - c.y / 260)) > .97 ? '1' : Math.max(0, 1 - c.y / 260).toFixed(2);
    if (wide()) push((c.i + .5) / 3, (c.y - was) * -.9);
   });
@@ -1030,15 +1058,24 @@ setLang(q === 'en' || q === 'fr' ? q : saved === 'en' ? 'en' : 'fr');
   const bump = x => { const p = Math.min(N - 1.001, x * (N - 1)), i = p | 0; return hh[i] + (hh[i + 1] - hh[i]) * (p - i); };
   [['149,177,128', .55], ['98,140,108', .42], ['21,67,56', .45]].forEach(([c, a], k) => { g.beginPath(); for (let i = 0; i <= M; i++) { const x = i / M; g[i ? 'lineTo' : 'moveTo'](x * W, 62 + k * 15 + Math.sin(x * f1 - t * .8 + k * 1.3) * 8 + Math.sin(x * f1 * 1.9 - t * 1.3 + k * 2) * 3 + bump(x) * (1 - k * .25)); } g.lineTo(W, H); g.lineTo(0, H); g.closePath(); const f = g.createLinearGradient(0, 50, 0, H); f.addColorStop(0, 'rgba(' + c + ',' + a + ')'); f.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = f; g.fill(); });
  }
- function loop(now){ raf = 0; if (!on) return; let d = Math.min(.1, (now - last) / 1000 || .016); last = now; while (d > .001) { const q = Math.min(.033, d); step(q); d -= q; } draw(); raf = requestAnimationFrame(loop); }
- function choose(i){ pick = i; cards.forEach((c, k) => c.classList.toggle('on', k === i)); S[i].vy -= 130; push((i + .5) / 3, 120); }
+ function loop(now){ raf = 0; if (!on) return; let d = Math.min(.1, (now - last) / 1000 || .016); last = now; while (d > .001) { const q = Math.min(.033, d); step(q); d -= q; } if (wide() || (pick < 0 && (tick ^= 1))) draw(); raf = requestAnimationFrame(loop); }
+ const sec = $('tarifs');
+ function choose(i){ pick = i; cards.forEach((c, k) => c.classList.toggle('on', k === i)); sec.classList.toggle('picked', i >= 0); if (i >= 0) cards.forEach((c, k) => { c.style.zIndex = 3 - Math.abs(k - i); c.style.setProperty('--t', Math.sign(k - i) * 1.6 + 'deg'); }); document.body.classList.toggle('reading', i >= 0); if (i >= 0) { S[i].vy -= 130; push((i + .5) / 3, 120); } }
+ document.addEventListener('click', e => { if (pick >= 0 && !e.target.closest('.plan')) { if (sec.contains(e.target)) { e.preventDefault(); e.stopPropagation(); } choose(-1); } }, true);
+ document.addEventListener('keydown', e => { if (e.key === 'Escape' && pick >= 0) choose(-1); });
+ new IntersectionObserver(es => { if (pick >= 0 && !es[0].isIntersecting) choose(-1); }).observe(document.querySelector('.plans'));
  cards.forEach((c, i) => {
-  c.addEventListener('click', e => { if (!e.target.closest('summary')) choose(i); });
+  c.addEventListener('click', e => { const act = e.target.closest('a,summary'); if (pick >= 0 && pick !== i) { e.preventDefault(); choose(i); } else if (pick < 0) choose(i); else if (!act) choose(-1); });
+  c.addEventListener('focusin', e => { if (pick >= 0 && pick !== i && e.target.matches(':focus-visible')) choose(i); });
   if (!fine || reduce) return;
   c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; S[i].hot = true; S[i].tx = (.5 - y) * 9; S[i].ty = (x - .5) * 12; c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%'); });
   c.addEventListener('pointerleave', () => { S[i].hot = false; });
  });
  if (reduce) { fit(); draw(); addEventListener('resize', () => { fit(); draw(); }); return; }
+ if (!wide()) {
+  sec.classList.add('lite'); fit(); draw(); addEventListener('resize', () => { if (cv.clientWidth !== W) { fit(); draw(); } });
+  const come = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); come.unobserve(e.target); } }), {rootMargin: '0px 0px -6% 0px'}); cards.forEach(c => come.observe(c)); return;
+ }
  cards.forEach(c => { c.style.opacity = '0'; });
  const enter = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const s = S[cards.indexOf(e.target)]; s.on = true; s.wait = wide() ? s.i * .14 : 0; enter.unobserve(e.target); }), {rootMargin: '0px 0px -6% 0px'});
  cards.forEach(c => enter.observe(c));
