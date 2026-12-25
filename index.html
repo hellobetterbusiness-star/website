@@ -510,7 +510,7 @@ footer{border-top:0}
  <div class="wrap demo-grid">
   <div>
    <h2 data-split data-i18n="dTitle">Une demande. <em>Une visite réservée.</em></h2>
-   <p class="cap rv" data-i18n="vidCap">Démo : agence et biens fictifs, échange accéléré.</p>
+   <p class="cap rv" data-i18n="vidCap">Démo : agence et biens fictifs, conversation raccourcie.</p>
   </div>
   <div class="vid-wrap" data-par="0.06">
    <div class="vid rv" id="vid">
@@ -694,7 +694,7 @@ Object.assign(EN, {
  heroLead:"A WhatsApp and Instagram assistant that replies, suggests your properties and books the visits.", ctaDemo:"Watch the demo", heroNote:"7 days free, no commitment.",
  pLead:"In the evening and at weekends, the agency is closed. The messages keep arriving.",
  s1t:"It replies", s1:"In under a minute.", s2t:"It suggests", s2:"Your matching properties.", s3t:"It books", s3:"The visit, in your available times.",
- hAside:"Your advisers take over whenever they wish.", vidCap:"Demo: fictional agency and properties, sped-up exchange. Video in French.",
+ hAside:"Your advisers take over whenever they wish.", vidCap:"Demo: fictional agency and properties, shortened conversation. Video in French.",
  tTitle:"Try it <em>on your own properties.</em>", t1:"We set it up for you.", t2:"You approve before it goes live.", t3:"You judge, then you decide.",
  prTitle:"Choose <em>your plan.</em>", prFree:"The 7-day trial is free. You choose afterwards.", more1:"Everything included", more2:"Everything included", more3:"Everything included",
  pick1:"Try it for 7 days", pick2:"Try it for 7 days", pick3:"Try it for 7 days", wText:"And your website?", wLink:"Get my free review", made:"Photos: Pexels, Unsplash. Cover: AI"
@@ -888,7 +888,7 @@ new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if 
 // ---- video: loads only when asked ----
 $('playBtn').addEventListener('click', () => {
  const v = document.createElement('video');
- v.src = 'assets/demo.mp4'; v.controls = true; v.playsInline = true; v.autoplay = true; v.setAttribute('aria-label', 'Better Business demo');
+ v.src = 'assets/demo-23h04.mp4'; v.controls = true; v.playsInline = true; v.autoplay = true; v.setAttribute('aria-label', 'Better Business demo');
  const vb = $('vid'); vb.innerHTML = ''; vb.append(v); v.play().catch(() => {});
 });
 
