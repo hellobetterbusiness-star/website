@@ -385,7 +385,7 @@ footer{border-top:0}
 #demo .scene img,#demo .scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 #demo .scene video{opacity:0;transition:opacity .9s ease}#demo.live .scene video{opacity:1}
 #demo .wrap{height:100%;display:flex;flex-direction:column;align-items:flex-start;padding-top:9vh;padding-bottom:5vh}
-#demo::before{content:"";position:absolute;z-index:-2;inset:auto 0 -210px;height:420px;background:linear-gradient(180deg,rgba(21,67,56,0),var(--dark) 46%)}
+#demo::before{content:"";position:absolute;z-index:-2;inset:auto 0 -380px;height:590px;background:linear-gradient(180deg,rgba(21,67,56,0),var(--dark) 33%)}
 #demo h2{max-width:46vw}#demo h2 em{display:block;color:#B9D0A6;transition:color .9s ease}
 #demo.day{color:var(--dark)}#demo.day h2 em{color:var(--dark)}
 .story{display:grid;margin-top:22px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(21px,2vw,30px);line-height:1.3;font-feature-settings:"lnum" 1}
@@ -401,6 +401,39 @@ footer{border-top:0}
  #demo .wrap{padding-top:12vw;padding-bottom:0}#demo h2{max-width:none}.story{margin-top:10px;font-size:clamp(20px,5.4vw,40px)}#demo .cap{margin-top:8px;padding:3px 12px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){.story span,#demo,#demo .scene video{transition:none}}
+
+/* ---- email and Instagram ---- */
+.reach{list-style:none;padding:0;margin:38px 0 0;width:fit-content;max-width:100%}
+.reach li{position:relative;padding:14px 0}
+.reach li+li::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--sage),rgba(149,177,128,0));transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) .35s}
+.reach.in li+li::before,html:not(.js) .reach li+li::before{transform:none}
+.reach a{display:flex;align-items:center;gap:18px;color:var(--light);text-decoration:none}
+.reach i{flex:none;display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(149,177,128,.7);border-radius:50%;color:#B9D0A6;transition:background .35s ease,color .35s ease,border-color .35s ease}
+.reach span{font-family:"Playfair Display",Georgia,serif;font-size:clamp(19px,2vw,27px);line-height:1.25;letter-spacing:.2px;padding-bottom:3px;background:linear-gradient(var(--sage),var(--sage)) 0 100%/0 1px no-repeat;transition:background-size .6s var(--ease)}
+.reach a:focus-visible{outline:2px solid var(--sage);outline-offset:6px;border-radius:10px}.reach a:active i{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.reach a:hover i{background:var(--sage);border-color:var(--sage);color:var(--dark)}.reach a:hover span{background-size:100% 1px}}
+footer{margin-top:-1px}
+@media (max-width:899px){.reach{margin-top:30px}.reach span{font-size:clamp(15px,4.85vw,24px)}.reach a{gap:14px}.reach i{width:42px;height:42px}}
+@media (prefers-reduced-motion:reduce){.reach li+li::before,.reach span,.reach i{transition:none}}
+
+/* ---- trial sign ---- */
+.signpost{position:relative;width:100%;max-width:460px;margin:0 auto;aspect-ratio:1}
+.signpost img{display:block;width:100%;height:100%}
+#plate{position:absolute;left:22.6087%;top:18.6957%;width:61.3043%;height:46.087%;background-size:500% 700%;background-position:50% 50%;background-repeat:no-repeat;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* ---- questions: emerald card, blurred background ---- */
+.veil{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;background:rgba(244,246,240,.3);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);transition:opacity .45s ease}
+.veil.on{opacity:1}
+body.reading .mcta{transform:translateY(110%)!important}
+.faq details{isolation:isolate;transition:color .35s ease}
+.faq details.lit{z-index:46;color:#fff}
+.faq details::after{content:"";position:absolute;z-index:-1;inset:0 -30px;border-radius:var(--r-card);background:linear-gradient(150deg,#1b7a5f,#125a47 48%,#0f4a3a);box-shadow:0 34px 70px -30px rgba(10,50,39,.65),inset 0 1px 0 rgba(255,255,255,.16);opacity:0;transform:scale(.97);transition:opacity .35s ease,transform .6s var(--ease);pointer-events:none}
+.faq details.lit::after{opacity:1;transform:none}
+.faq details.lit::before{opacity:0!important}
+.faq details p a{color:inherit}
+.faq summary:focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:12px}
+@media (max-width:899px){.faq details::after{inset:0 -14px}}
+@media (prefers-reduced-motion:reduce){.veil,.faq details,.faq details::after{transition:none}}
 
 /* ---- phone sticky CTA ---- */
 .mcta{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(21,67,56,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(149,177,128,.35);transform:translateY(110%);transition:transform .6s var(--ease)}
@@ -545,7 +578,7 @@ footer{border-top:0}
 
 <section class="dark" id="essai">
  <div class="wrap try">
-  <div class="obj " data-obj="sign" aria-hidden="true"><b><i></i></b></div>
+  <div class="signpost" id="signpost" aria-hidden="true"><img src="assets/sign-post-l.webp" srcset="assets/sign-post-s.webp 560w, assets/sign-post-l.webp 920w" sizes="(min-width:900px) 460px, 90vw" alt="" width="920" height="920" loading="lazy" decoding="async"><i id="plate"></i></div>
   <div>
    <h2 data-split data-i18n="tTitle">Essayez-le <em>sur vos propres biens.</em></h2>
    <ol class="go">
@@ -624,7 +657,10 @@ footer{border-top:0}
   <div>
   <h2 data-split data-i18n="cTitle">Ne laissez plus aucun client <em>sans réponse.</em></h2>
   <div class="cta rv"><a class="btn mail trial-mail mag" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="cBtn">Réservez sur WhatsApp</span></a><a class="btn ghost em" href="mailto:hello.betterbusiness@gmail.com"><span>Email</span></a></div>
-   <p class="addr rv">hello.betterbusiness@gmail.com</p>
+   <ul class="reach rv">
+    <li><a class="em" href="mailto:hello.betterbusiness@gmail.com"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.500"/><path d="M3.800 7l8.200 6 8.200-6"/></svg></i><span>hello.betterbusiness@gmail.com</span></a></li>
+    <li><a href="https://www.instagram.com/_betterbusiness/" target="_blank" rel="noopener" aria-label="Instagram, @_betterbusiness"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.800" cy="7.200" r=".9" fill="currentColor" stroke="none"/></svg></i><span>@_betterbusiness</span></a></li>
+   </ul>
   </div>
  </div>
 </section>
@@ -636,7 +672,6 @@ footer{border-top:0}
   <p class="slogan">Building Trust. Driving Growth.</p>
   <div class="foot">
    <a href="privacy.html" data-i18n="privacy">Confidentialité</a>
-   <a href="https://www.instagram.com/_betterbusiness/" rel="noopener" target="_blank">Instagram</a>
    <span>© <span id="yr">2026</span> Better Business</span>
   </div>
  </div>
@@ -864,17 +899,20 @@ document.addEventListener('click', e => {
  scrollToY(Math.max(0, y), () => { if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({preventScroll: true}); });
 });
 
-// ---- FAQ: soft open and close ----
-document.querySelectorAll('.faq details').forEach(d => {
- const s = d.querySelector('summary'), p = d.querySelector('p');
- s.addEventListener('click', e => {
-  if (reduce || !p.animate) return; e.preventDefault();
-  const ease = 'cubic-bezier(.16,1,.3,1)';
-  if (d.dataset.busy) return; d.dataset.busy = 1; setTimeout(() => delete d.dataset.busy, 460);
-  if (d.open) { const h = p.offsetHeight; p.animate([{height: h + 'px', opacity: 1}, {height: '0px', opacity: 0, paddingBottom: '0px'}], {duration: 420, easing: ease, fill: 'forwards'}); setTimeout(() => { d.open = false; p.getAnimations().forEach(a => a.cancel()); }, 430); }
-  else { d.open = true; const h = p.offsetHeight; p.animate([{height: '0px', opacity: 0, paddingBottom: '0px'}, {height: h + 'px', opacity: 1}], {duration: 600, easing: ease}); }
- });
-});
+// ---- FAQ: one question in the light, the rest blurred ----
+(() => {
+ const all = [...document.querySelectorAll('.faq details')], veil = document.createElement('div'), ease = 'cubic-bezier(.16,1,.3,1)'; let cur = null;
+ veil.className = 'veil'; veil.setAttribute('aria-hidden', 'true'); document.body.append(veil);
+ const P = d => d.querySelector('p'), stop = d => P(d).getAnimations().forEach(a => a.cancel());
+ const shut = d => { d.classList.remove('lit'); if (cur === d) { cur = null; veil.classList.remove('on'); document.body.classList.remove('reading'); } const p = P(d), h = p.offsetHeight; stop(d); if (reduce || !p.animate) { d.open = false; return; }
+  const a = p.animate([{height: h + 'px', opacity: 1}, {height: '0px', opacity: 0, paddingBottom: '0px'}], {duration: 380, easing: ease, fill: 'forwards'}); setTimeout(() => { if (cur !== d) { d.open = false; stop(d); } }, 390); };
+ const show = d => { if (cur && cur !== d) shut(cur); cur = d; stop(d); d.open = true; d.classList.add('lit'); veil.classList.add('on'); document.body.classList.add('reading'); const p = P(d); if (reduce || !p.animate) return;
+  p.animate([{height: '0px', opacity: 0, paddingBottom: '0px'}, {height: p.offsetHeight + 'px', opacity: 1}], {duration: 560, easing: ease}); };
+ all.forEach(d => d.querySelector('summary').addEventListener('click', e => { e.preventDefault(); if (cur === d) shut(d); else show(d); }));
+ document.addEventListener('click', e => { if (cur && !cur.contains(e.target) && !e.target.closest('.faq summary')) { e.preventDefault(); e.stopPropagation(); shut(cur); } }, true); // a click on the blurred part only closes the card
+ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) { const s = cur.querySelector('summary'); shut(cur); s.focus({preventScroll: true}); } });
+ const away = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && e.target === cur) shut(cur); })); all.forEach(d => away.observe(d)); // scrolled past: nothing stays blurred
+})();
 
 // ---- demo chat ----
 const box = $('msgs'), pauseBtn = $('pause');
@@ -1006,6 +1044,23 @@ setLang(q === 'en' || q === 'fr' ? q : saved === 'en' ? 'en' : 'fr');
  new IntersectionObserver(es => { on = es[0].isIntersecting; if (!on) return; if (W !== cv.clientWidth) fit(); last = performance.now(); lastS = scrollY; if (!raf) raf = requestAnimationFrame(loop); }).observe($('tarifs'));
  addEventListener('resize', () => { if (cv.clientWidth !== W) fit(); });
  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); if (px !== null) push((e.clientX - r.left) / r.width, Math.max(-40, Math.min(40, (e.clientX - px) * 1.5))); px = e.clientX; }, {passive: true});
+})();
+
+// ---- trial sign: 35 pictures of the plate, closer together near the middle; runs only while the plate swings ----
+(() => {
+ const box = $('signpost'), pl = $('plate'), size = innerWidth >= 900 ? 'l' : 's', MAX = 38 * Math.PI / 180, N = 35;
+ let a = 0, v = 0, raf = 0, last = 0, shown = -1, px = null, py = 0, src = '', near = false;
+ const load = () => { const s = 'assets/sign-plate' + (lang === 'en' ? '-en' : '') + '-' + size + '.webp'; if (s === src) return; src = s; const im = new Image(); im.onload = () => { if (src === s) pl.style.backgroundImage = 'url(' + s + ')'; }; im.src = s; };
+ const show = () => { const u = Math.max(-1, Math.min(1, a / MAX)), n = Math.round(17 + 17 * Math.sign(u) * Math.pow(Math.abs(u), 1 / 1.6)); if (n !== shown) { shown = n; pl.style.backgroundPosition = (n % 5) * 25 + '% ' + (n / 5 | 0) * 100 / 6 + '%'; } };
+ const loop = now => { let d = Math.min(.05, (now - last) / 1000 || .016); last = now; for (let i = 0; i < 4; i++) { v += (-27 * Math.sin(a) - 1.05 * v) * d / 4; a += v * d / 4; if (Math.abs(a) > MAX) { a = MAX * Math.sign(a); v *= -.35; } } show();
+  if (Math.abs(a) < .003 && Math.abs(v) < .02) { a = v = 0; show(); raf = 0; } else raf = requestAnimationFrame(loop); };
+ const push = k => { if (reduce) return; v = Math.max(-3.3, Math.min(3.3, v + k)); if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+ pl.addEventListener('pointerenter', e => { px = e.clientX; py = e.clientY; });
+ pl.addEventListener('pointermove', e => { if (px === null) { px = e.clientX; py = e.clientY; return; } const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY; push(Math.max(-.7, Math.min(.7, (Math.abs(dx) > Math.abs(dy) ? dx : -dy) * .03))); });
+ pl.addEventListener('pointerleave', () => { px = null; });
+ pl.addEventListener('pointerdown', () => push(a > 0 ? -2.6 : 2.6));
+ show(); new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { near = true; load(); o.disconnect(); } }, {rootMargin: '800px 0px'}).observe(box);
+ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { if (near) load(); }));
 })();
 }
 </script>
