@@ -7,8 +7,9 @@
 <title>Better Business | Assistant WhatsApp et Instagram sur mesure pour agences immobilières</title>
 <meta name="description" content="Better Business conçoit pour les agences immobilières au Maroc un assistant WhatsApp et Instagram sur mesure : réponse en moins d'une minute, biens adaptés, visites réservées. Essai offert de 7 jours.">
 <link rel="canonical" href="https://hellobetterbusiness.com/">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="logo-tab-green.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="192x192" href="logo-tab-white.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="logo-tab-green.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Better Business">
 <meta property="og:locale" content="fr_MA">
@@ -28,7 +29,7 @@
 <script>
 document.documentElement.classList.add('js');
 (function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches,s=null;try{s=sessionStorage.getItem('bb-intro')}catch(e){}
-if(!r&&!s){document.documentElement.classList.add('intro');try{sessionStorage.setItem('bb-intro','1')}catch(e){}}})();
+if(!r&&!s&&innerWidth>=900){document.documentElement.classList.add('intro');try{sessionStorage.setItem('bb-intro','1')}catch(e){}}})();
 </script>
 <style>
 :root{--dark:#154338;--sage:#95B180;--light:#F4F6F0;--ease:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.76,0,.24,1);--start:.15s}
@@ -266,6 +267,118 @@ footer .slogan{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;opac
 .foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;opacity:.85}
 .foot a:hover{opacity:1;text-decoration:underline}
 
+/* ---- photos, flying cards, light layout ---- */
+.photo{position:absolute;inset:0;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo::after{content:"";position:absolute;inset:0}
+.town img{object-position:50% 78%}
+.town::after{background:linear-gradient(180deg,rgba(16,52,43,.82),rgba(16,52,43,.66) 45%,rgba(16,52,43,.9))}
+.shot{min-height:78vh;min-height:78svh;display:flex;align-items:flex-end;overflow:hidden}
+.shot .wrap{position:relative;width:100%}
+.obj{position:relative;width:100%;max-width:460px;margin:0 auto;aspect-ratio:1;will-change:transform;cursor:grab}
+.obj b,.obj i{display:block;width:100%;height:100%}
+.obj i{background-size:500% 400%;background-repeat:no-repeat}
+.obj b{animation:hover3 6s ease-in-out infinite;animation-play-state:paused}.obj.see b{animation-play-state:running}
+.obj.lit::after{content:"";position:absolute;left:18%;right:18%;bottom:-1%;height:9%;background:radial-gradient(closest-side,rgba(10,36,29,.26),transparent)}
+@keyframes hover3{50%{transform:translateY(-3%)}}
+.duo{display:grid;gap:10px;align-items:center}
+#constat{background:#0d2c24}
+.p-night img{transform:scaleX(-1);object-position:50% 45%}
+.p-night::after{background:linear-gradient(180deg,rgba(10,34,27,.15),rgba(10,34,27,.35) 45%,rgba(10,34,27,.92) 72%)}
+.p-keys img{object-position:62% 30%}.p-keys::after{background:linear-gradient(180deg,rgba(16,52,43,0) 35%,rgba(16,52,43,.9) 82%)}
+.p-family img{object-position:62% 40%}.p-family::after{background:linear-gradient(180deg,rgba(16,52,43,.2) 20%,rgba(16,52,43,.9) 70%)}
+#chezsoi{border-radius:var(--r-xl)}#contact.shot{align-items:flex-end}
+#constat .obj{max-width:210px;margin:0 0 -10px auto}
+.addr{margin-top:18px;font-size:15px;opacity:.9;-webkit-user-select:all;user-select:all}
+@media (max-width:899px){
+ /* phones: the people on top, the words under them */
+ #constat .obj{display:none}
+ #constat,#chezsoi,#contact{display:block;min-height:0;padding:0 0 64px;background:var(--dark)}
+ #constat{background:#0a221b}
+ #constat .photo,#chezsoi .photo,#contact .photo{position:relative;inset:auto;height:min(92vw,54vh)}
+ #constat .wrap,#chezsoi .wrap,#contact .wrap{margin-top:-34px}
+ .p-night img{object-position:72% 40%}.p-keys img{object-position:50% 30%}.p-family img{object-position:55% 50%}
+ .p-night::after{background:linear-gradient(180deg,rgba(10,34,27,0) 55%,#0a221b 98%)}
+ .p-keys::after,.p-family::after{background:linear-gradient(180deg,rgba(21,67,56,0) 55%,var(--dark) 98%)}
+}
+@media (min-width:900px){#constat,#chezsoi,#contact{min-height:88vh}
+ .p-night::after{background:linear-gradient(90deg,rgba(10,34,27,.94),rgba(10,34,27,.7) 38%,rgba(10,34,27,.05) 75%)}
+ .p-keys::after{background:linear-gradient(180deg,rgba(16,52,43,0) 40%,rgba(16,52,43,.88) 88%)}
+ .p-family::after{background:linear-gradient(90deg,rgba(16,52,43,.95),rgba(16,52,43,.72) 38%,rgba(16,52,43,.05) 74%)}
+ #constat .obj{max-width:300px}#contact.shot{align-items:center}}
+.three{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:18px}
+.three li{display:grid;grid-template-columns:48% 1fr;gap:16px;align-items:center}
+.three h3{font-size:clamp(27px,3vw,36px);margin-bottom:6px}
+.hand{margin-top:34px}
+.try{display:grid;gap:44px;align-items:center}
+.go{margin:32px 0 0;padding:0 0 0 1.4em;font-size:19px}
+.go li{padding:7px 0 7px 8px}.go li::marker{font-family:"Playfair Display",Georgia,serif;color:var(--sage)}
+.plans{margin-top:44px;gap:34px;perspective:1500px;position:relative;z-index:1}
+.sea{display:block;width:100%;height:170px;margin-top:-70px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.plan{position:relative;border:1px solid transparent;border-radius:10px;outline:2px solid transparent;outline-offset:5px;transition:outline-color .25s ease;will-change:transform;box-shadow:0 34px 50px -26px rgba(10,36,29,.55),0 8px 16px -8px rgba(10,36,29,.25)}
+.plan::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.9;background:radial-gradient(60% 50% at var(--gx,25%) var(--gy,0%),rgba(244,246,240,.17),transparent 70%)}
+.plan.on{outline-color:var(--sage)}
+.plan.rec{border-color:var(--sage);box-shadow:0 44px 60px -28px rgba(10,36,29,.6),0 8px 18px -8px rgba(10,36,29,.25)}
+.plan.rec::before{background:radial-gradient(70% 60% at var(--gx,25%) var(--gy,0%),rgba(149,177,128,.34),transparent 70%)}
+.plan ul{margin:18px 0 0}
+.plan details{margin:8px 0 24px}
+.plan summary,.terms summary{font:400 15px/1.4 Montserrat,Arial,sans-serif;padding:8px 0;justify-content:flex-start;gap:12px;text-decoration:underline;text-decoration-color:var(--sage);text-underline-offset:5px}
+.plan summary::after,.terms summary::after{width:11px;height:11px;background-size:11px 1px,1px 11px}
+.plan details ul{margin:2px 0 0}.plan details p{padding:0}
+.plan .btn{margin-top:auto;width:100%}
+.plan .btn:active,.btn:active{transform:scale(.98)}
+.plan:not(.rec) .btn:hover{color:var(--dark);border-color:var(--light)}.plan:not(.rec) .btn::before{background:var(--light)}
+.terms{margin-top:34px;padding-top:0;border:0}
+.terms .cols{margin-top:14px}
+.terms .cols p{padding:0;overflow:visible}
+.review{margin-top:22px}
+#faq h2{font-size:clamp(32px,4.6vw,52px)}
+.final.shot{align-items:center}
+/* one corner family: big shapes 44, cards 30, pictures 26, buttons 16; softer "squircle" curve where the browser knows it */
+:root{--r-xl:32px;--r-card:28px;--r-pic:24px;--r-btn:16px}
+.plan{border-radius:var(--r-card)}
+.vid{border-radius:var(--r-card)}
+.phone{border-radius:40px}.scr{border-radius:30px}
+.btn{border-radius:var(--r-btn)}
+.lang{border-radius:14px;overflow:hidden}.tag{border-radius:7px}
+.m{border-radius:18px}.m.c{border-bottom-right-radius:6px}.m.a{border-bottom-left-radius:6px}
+#constat{border-radius:0 0 var(--r-xl) var(--r-xl)}
+#essai{border-radius:var(--r-xl)}
+#contact{border-radius:var(--r-xl) var(--r-xl) 0 0}
+.mcta{border-radius:24px 24px 0 0}
+@media (min-width:900px){:root{--r-xl:44px;--r-card:30px;--r-pic:26px}}
+@media (prefers-reduced-motion:reduce){.obj b{animation:none}}
+@supports (corner-shape:squircle){#chezsoi,.plan,.plan::before,.vid,.btn,.lang,#constat,#essai,#contact,.mcta{corner-shape:squircle}:root{--r-xl:56px;--r-card:44px;--r-pic:38px;--r-btn:22px}}
+
+/* ---- no visible edges: every picture and colour melts into the next one ---- */
+:root{--melt:linear-gradient(180deg,transparent,rgba(0,0,0,.12) 6%,rgba(0,0,0,.5) 14%,#000 26%,#000 72%,rgba(0,0,0,.5) 86%,rgba(0,0,0,.12) 94%,transparent)}
+.light{background:none}
+.shot{overflow:visible}
+#constat,#chezsoi,#essai,#contact{border-radius:0}
+.town{-webkit-mask:linear-gradient(180deg,#000 62%,rgba(0,0,0,.45) 84%,transparent);mask:linear-gradient(180deg,#000 62%,rgba(0,0,0,.45) 84%,transparent)}
+.p-night,.p-keys,.p-family{-webkit-mask:var(--melt);mask:var(--melt)}
+#constat{background:linear-gradient(180deg,var(--dark),#123a30 30%,#123a30 62%,rgba(18,58,48,.72) 76%,rgba(18,58,48,.3) 89%,rgba(18,58,48,0))}
+#chezsoi{background:none}
+#essai{background:linear-gradient(180deg,rgba(21,67,56,0),rgba(21,67,56,.3) 7%,rgba(21,67,56,.8) 15%,var(--dark) 22%,var(--dark) 78%,rgba(21,67,56,.8) 85%,rgba(21,67,56,.3) 93%,rgba(21,67,56,0))}
+#contact{background:linear-gradient(180deg,rgba(21,67,56,0),rgba(21,67,56,.3) 10%,rgba(21,67,56,.82) 24%,var(--dark) 36%)}
+footer{border-top:0}
+@media (min-width:900px){
+ #constat{min-height:112vh;padding-bottom:34vh}#constat .photo{inset:-24vh 0 -4vh}
+ #chezsoi{min-height:112vh;padding-bottom:26vh}#chezsoi .photo{inset:-10vh 0}
+ .p-keys::after{background:linear-gradient(180deg,rgba(16,52,43,0) 38%,rgba(16,52,43,.86) 70%,rgba(16,52,43,.86))}
+ #essai{padding:250px 0}
+ #contact{min-height:118vh;padding-top:26vh}#contact .photo{inset:-6vh 0 -8vh}
+ .p-family{-webkit-mask:linear-gradient(180deg,transparent,rgba(0,0,0,.12) 6%,rgba(0,0,0,.5) 14%,#000 26%,#000 74%,rgba(0,0,0,.4) 88%,transparent);mask:linear-gradient(180deg,transparent,rgba(0,0,0,.12) 6%,rgba(0,0,0,.5) 14%,#000 26%,#000 74%,rgba(0,0,0,.4) 88%,transparent)}
+}
+@media (max-width:899px){
+ .p-night::after,.p-keys::after,.p-family::after{background:none}
+ #constat{padding-bottom:210px;background:linear-gradient(180deg,var(--dark),#123a30 30%,#123a30 73%,rgba(18,58,48,.72) 82%,rgba(18,58,48,.3) 92%,rgba(18,58,48,0))}#constat .photo{height:min(112vw,60vh);margin-top:-90px}#constat .wrap{margin-top:-64px}
+ #chezsoi{color:var(--dark);padding-bottom:20px}#chezsoi h2 em{color:var(--dark)}#chezsoi .photo{height:min(100vw,56vh)}#chezsoi .wrap{margin-top:-26px}
+ #essai{padding:150px 0}
+ #contact .photo{height:min(112vw,60vh)}#contact .wrap{margin-top:-52px}
+ #contact{background:linear-gradient(180deg,rgba(21,67,56,0),rgba(21,67,56,.35) 16%,rgba(21,67,56,.9) 34%,var(--dark) 44%)}
+}
+
 /* ---- phone sticky CTA ---- */
 .mcta{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(21,67,56,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(149,177,128,.35);transform:translateY(110%);transition:transform .6s var(--ease)}
 .mcta.show{transform:none}
@@ -293,8 +406,13 @@ footer .slogan{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;opac
  .trial{grid-template-columns:repeat(4,1fr);gap:36px}
  .trial li:last-child{border-bottom:0}
  .web{grid-template-columns:1.2fr .8fr}
- .plans{grid-template-columns:repeat(3,1fr)}
- .terms .cols{column-count:2}
+ .plans{grid-template-columns:repeat(3,1fr);margin-top:70px;gap:30px}
+ .town::after{background:linear-gradient(90deg,rgba(16,52,43,.95),rgba(16,52,43,.8) 45%,rgba(16,52,43,.3))}
+ .three{grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px}
+ .three li{display:block;text-align:center}.three .obj{margin-bottom:26px}
+ .duo{grid-template-columns:1.15fr .85fr;gap:50px}
+ .try{grid-template-columns:.85fr 1.15fr;gap:60px}
+ .terms .cols{column-count:2;max-width:980px}
  .mcta{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -314,9 +432,9 @@ footer .slogan{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;opac
   <a class="brand" href="#top" aria-label="Better Business, accueil" data-i18n-aria="homeLabel"><img src="assets/bb-monogram-on-dark.png" alt="" width="515" height="480"><span>Better Business</span></a>
   <nav aria-label="Menu principal" data-i18n-aria="navLabel">
    <ul>
-    <li><a href="#fonctionnement" data-i18n="nav1">La méthode</a></li>
+    
     <li><a href="#demo" data-i18n="nav2">Démo</a></li>
-    <li><a href="#essai" data-i18n="nav3">Essai offert</a></li>
+    
     <li><a href="#tarifs" data-i18n="nav5">Tarifs</a></li>
     <li><a href="#faq" data-i18n="nav4">Questions</a></li>
    </ul>
@@ -332,18 +450,17 @@ footer .slogan{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;opac
 
 <main id="main" tabindex="-1">
 <section class="hero dark" id="top">
- <div class="lines" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
- <div class="mono-bg" data-par="-0.12" aria-hidden="true"><img src="assets/bb-monogram-on-dark.png" alt="" width="515" height="480"></div>
+ <div class="photo town" aria-hidden="true"><img class="" src="assets/town-800.webp" srcset="assets/town-800.webp 800w, assets/town-1500.webp 1500w" sizes="100vw" alt="" width="1824" height="2280" fetchpriority="high" decoding="async"></div>
  <div class="wrap">
   <div>
    <p class="kicker rv" data-i18n="heroKicker">Agences immobilières · Maroc</p>
    <h1 data-split data-i18n="heroTitle">Chaque client reçoit une réponse. <em>Même à minuit.</em></h1>
-   <p class="lead rv" style="--d:.45s" data-i18n="heroLead">Un assistant WhatsApp et Instagram, configuré sur mesure pour votre agence. Il répond en moins d'une minute, présente les biens qui correspondent et réserve les visites. Vos conseillers gardent la main, à tout moment.</p>
+   <p class="lead rv" style="--d:.45s" data-i18n="heroLead">Un assistant WhatsApp et Instagram qui répond, propose vos biens et réserve les visites.</p>
    <div class="cta rv" style="--d:.6s">
-    <a class="btn mail trial-mail mag" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="ctaTrial">Réservez votre essai offert</span><span class="ar" aria-hidden="true">→</span></a>
-    <a class="btn ghost" href="#demo"><span data-i18n="ctaDemo">Voir l'assistant en action</span></a>
+    <a class="btn mail trial-mail mag" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="ctaTrial">Réservez votre essai offert</span></a>
+    <a class="btn ghost" href="#demo"><span data-i18n="ctaDemo">Voir la démo</span></a>
    </div>
-   <p class="note rv" style="--d:.7s" data-i18n="heroNote">7 jours offerts, sans engagement. Configuré avec vos propres biens.</p>
+   <p class="note rv" style="--d:.7s" data-i18n="heroNote">7 jours offerts, sans engagement.</p>
   </div>
   <div class="rv" style="--d:.5s">
    <div class="stage" id="stage">
@@ -359,45 +476,41 @@ footer .slogan{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;opac
  </div>
 </section>
 
-<div class="band" aria-hidden="true"><div class="mq" id="mq"></div></div>
-
-<section class="light" id="constat">
- <div class="wrap">
-  <p class="kicker rv" data-i18n="pKicker">L'enjeu</p>
+<section class="dark shot" id="constat">
+ <div class="photo p-night" aria-hidden="true"><img src="assets/people-night-900.jpg" srcset="assets/people-night-900.jpg 900w, assets/people-night-1700.jpg 1700w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+ <div class="wrap duo">
+  <div>
   <h2 data-split data-i18n="pTitle">Le client qui attend <em>signe ailleurs.</em></h2>
-  <div class="grid3">
-   <div class="pt hl rv"><h3 data-i18n="p1t">Après la fermeture</h3><p class="muted" data-i18n="p1">Les demandes arrivent le soir et le week-end, quand l'agence est fermée. Au matin, le client a peut-être déjà choisi une autre agence.</p></div>
-   <div class="pt hl rv" style="--d:.12s"><h3 data-i18n="p2t">Les mêmes questions, chaque jour</h3><p class="muted" data-i18n="p2">Prix, quartier, surface, achat ou location : vos conseillers passent une part précieuse de leur temps à répéter les mêmes réponses.</p></div>
-   <div class="pt hl rv" style="--d:.24s"><h3 data-i18n="p3t">Des visites organisées à la main</h3><p class="muted" data-i18n="p3">Fixer un rendez-vous demande plusieurs échanges. Chaque message en attente laisse au client le temps de changer d'avis.</p></div>
+  <p class="lead rv" data-i18n="pLead">Le soir et le week-end, l'agence est fermée. Les messages, eux, continuent d'arriver.</p>
   </div>
+  <div class="obj " data-obj="phone" aria-hidden="true"><b><i></i></b></div>
  </div>
 </section>
 
-<section class="dark" id="fonctionnement">
- <div class="wrap how-grid">
-  <div class="how-head">
-   <p class="kicker rv" data-i18n="hKicker">La méthode</p>
-   <h2 data-split data-i18n="hTitle">Votre agence, <em>disponible 24h/24.</em></h2>
-   <p class="aside rv" data-i18n="hAside">Vos conseillers reprennent la conversation quand ils le souhaitent. Un client écrit STOP : l'assistant cesse aussitôt de lui écrire.</p>
-  </div>
-  <div class="steps-wrap" id="stepsWrap">
-   <div class="track" aria-hidden="true"><b id="fill"></b></div>
-   <ol class="steps" id="steps">
-    <li class="rv"><span class="n" aria-hidden="true">1</span><h3 data-i18n="s1t">Une réponse immédiate</h3><p data-i18n="s1">Chaque message WhatsApp ou Instagram reçoit une réponse soignée, à toute heure, week-end compris.</p></li>
-    <li class="rv"><span class="n" aria-hidden="true">2</span><h3 data-i18n="s2t">Un projet qualifié</h3><p data-i18n="s2">L'assistant pose les bonnes questions : achat ou location, budget, ville, quartier, nombre de chambres.</p></li>
-    <li class="rv"><span class="n" aria-hidden="true">3</span><h3 data-i18n="s3t">Les biens qui correspondent</h3><p data-i18n="s3">Il présente vos biens adaptés, avec photo, prix et localisation. Votre catalogue tient dans un tableau simple, que vous mettez à jour en toute autonomie.</p></li>
-    <li class="rv"><span class="n" aria-hidden="true">4</span><h3 data-i18n="s4t">La visite réservée</h3><p data-i18n="s4">Il propose vos créneaux disponibles, confirme le rendez-vous et en informe votre conseiller par email.</p></li>
-   </ol>
-  </div>
+<section class="light" id="fonctionnement">
+ <div class="wrap">
+  <h2 data-split data-i18n="hTitle">Votre agence, <em>disponible 24h/24.</em></h2>
+  <ol class="three">
+   <li class="rv"><div class="obj lit" data-obj="watch" aria-hidden="true"><b><i></i></b></div><div><h3 data-i18n="s1t">Il répond</h3><p data-i18n="s1">En moins d'une minute.</p></div></li>
+   <li class="rv" style="--d:.1s"><div class="obj lit" data-obj="house" aria-hidden="true"><b><i></i></b></div><div><h3 data-i18n="s2t">Il propose</h3><p data-i18n="s2">Vos biens qui correspondent.</p></div></li>
+   <li class="rv" style="--d:.2s"><div class="obj lit" data-obj="keys" aria-hidden="true"><b><i></i></b></div><div><h3 data-i18n="s3t">Il réserve</h3><p data-i18n="s3">La visite, selon vos créneaux.</p></div></li>
+  </ol>
+  <p class="hand rv" data-i18n="hAside">Vos conseillers reprennent la main quand ils le souhaitent.</p>
+ </div>
+</section>
+
+<section class="dark shot" id="chezsoi">
+ <div class="photo p-keys" aria-hidden="true"><img src="assets/people-keys-900.jpg" srcset="assets/people-keys-900.jpg 900w, assets/people-keys-1700.jpg 1700w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+ <div class="wrap">
+  <h2 data-split data-i18n="feel">Vous ne vendez pas des murs. <em>Vous offrez un chez-soi.</em></h2>
  </div>
 </section>
 
 <section class="light" id="demo">
  <div class="wrap demo-grid">
   <div>
-   <p class="kicker rv" data-i18n="dKicker">Démonstration</p>
    <h2 data-split data-i18n="dTitle">Une demande. <em>Une visite réservée.</em></h2>
-   <p class="cap rv" data-i18n="vidCap">Démonstration : agence et biens fictifs, échange accéléré. Les réponses sont celles de l'assistant, enregistrées lors d'un test.</p>
+   <p class="cap rv" data-i18n="vidCap">Démo : agence et biens fictifs, échange accéléré.</p>
   </div>
   <div class="vid-wrap" data-par="0.06">
    <div class="vid rv" id="vid">
@@ -411,53 +524,53 @@ footer .slogan{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;opac
 </section>
 
 <section class="dark" id="essai">
- <div class="wrap">
-  <p class="kicker rv" data-i18n="tKicker">Essai offert</p>
-  <h2 data-split data-i18n="tTitle">Sept jours pour juger, <em>sur vos propres biens.</em></h2>
-  <ol class="trial">
-   <li class="hl rv"><span class="n" data-i18n="t1n">Étape 01</span><h3 data-i18n="t1t">Configuration sur mesure</h3><p data-i18n="t1">Vos biens, vos horaires, votre façon de répondre.</p></li>
-   <li class="hl rv" style="--d:.12s"><span class="n" data-i18n="t2n">Étape 02</span><h3 data-i18n="t2t">Tests rigoureux</h3><p data-i18n="t2">Chaque réponse est vérifiée avant que vous ne découvriez l'assistant.</p></li>
-   <li class="hl rv" style="--d:.24s"><span class="n" data-i18n="t3n">Étape 03</span><h3 data-i18n="t3t">Votre validation</h3><p data-i18n="t3">Rien n'est mis en ligne sans votre accord.</p></li>
-   <li class="hl rv" style="--d:.36s"><span class="n" data-i18n="t4n">Étape 04</span><h3 data-i18n="t4t">Sept jours offerts</h3><p data-i18n="t4">Vous jugez sur vos vrais messages, puis vous décidez. Sans engagement.</p></li>
-  </ol>
-  <div class="cta rv"><a class="btn mail trial-mail mag" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="ctaTrial2">Réservez votre essai offert</span><span class="ar" aria-hidden="true">→</span></a></div>
+ <div class="wrap try">
+  <div class="obj " data-obj="sign" aria-hidden="true"><b><i></i></b></div>
+  <div>
+   <h2 data-split data-i18n="tTitle">Essayez-le <em>sur vos propres biens.</em></h2>
+   <ol class="go">
+    <li class="rv" data-i18n="t1">Nous le configurons pour vous.</li>
+    <li class="rv" style="--d:.08s" data-i18n="t2">Vous validez avant la mise en ligne.</li>
+    <li class="rv" style="--d:.16s" data-i18n="t3">Vous jugez, puis vous décidez.</li>
+   </ol>
+   <div class="cta rv"><a class="btn mail trial-mail mag" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="ctaTrial2">Réservez votre essai offert</span></a></div>
+  </div>
  </div>
 </section>
 
 <section class="light" id="tarifs">
  <div class="wrap">
-  <p class="kicker rv" data-i18n="prKicker">Offres et prix</p>
-  <h2 data-split data-i18n="prTitle">Répondre vite à vos clients <em>et réserver leurs visites.</em></h2>
-  <div class="free rv"><h3 data-i18n="prFreeT">Avant de choisir, c'est offert</h3><p class="muted" data-i18n="prFree">Un bilan de votre site et de vos messages, puis 7 jours d'essai de l'assistant avec vos biens.</p></div>
+  <h2 data-split data-i18n="prTitle">Choisissez <em>votre formule.</em></h2>
+  <p class="lead rv" data-i18n="prFree">L'essai de 7 jours est offert. Vous choisissez après.</p>
   <div class="plans">
-   <article class="plan rv">
+   <article class="plan" data-plan="Essentiel">
     <h3>Essentiel</h3>
-    <span class="price" data-i18n="pl1p">1 500 MAD</span><span class="once" data-i18n="plOnce1">mise en place, une seule fois</span>
+    <span class="price" data-i18n="pl1p">1 000 MAD</span><span class="once" data-i18n="plOnce1">mise en place, une seule fois</span>
     <span class="monthly" data-i18n="pl1m">puis 1 500 MAD par mois</span>
-    <ul>
-     <li data-i18n="pl1a">WhatsApp ou Instagram</li><li data-i18n="pl1b">100 conversations par mois</li><li data-i18n="pl1c">Réponse immédiate, 24h/24</li><li data-i18n="pl1d">Biens adaptés envoyés</li><li data-i18n="pl1e">Visites réservées</li><li data-i18n="pl1f">Relais vers un conseiller</li><li data-i18n="pl1g">1 ajustement par mois</li><li data-i18n="pl1h">Bilan mensuel par email</li>
-    </ul>
+    <ul><li data-i18n="pl1a">WhatsApp ou Instagram</li><li data-i18n="pl1b">100 conversations par mois</li><li data-i18n="pl1c">Réponse immédiate, 24h/24</li></ul>
+    <details><summary data-i18n="more1">Tout ce qui est inclus</summary><ul><li data-i18n="pl1d">Biens adaptés envoyés</li><li data-i18n="pl1e">Visites réservées</li><li data-i18n="pl1f">Relais vers un conseiller</li><li data-i18n="pl1g">1 ajustement par mois</li><li data-i18n="pl1h">Bilan mensuel par email</li></ul></details>
+    <a class="btn mail trial-mail" data-plan="Essentiel" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="pick1">Essayer 7 jours</span></a>
    </article>
-   <article class="plan rec rv" style="--d:.12s">
+   <article class="plan rec" data-plan="Croissance">
     <p class="badge" data-i18n="plRec">Recommandée</p>
     <h3>Croissance</h3>
-    <span class="price" data-i18n="pl2p">3 000 MAD</span><span class="once" data-i18n="plOnce2">mise en place, une seule fois</span>
+    <span class="price" data-i18n="pl2p">2 000 MAD</span><span class="once" data-i18n="plOnce2">mise en place, une seule fois</span>
     <span class="monthly" data-i18n="pl2m">puis 2 000 MAD par mois</span>
-    <ul>
-     <li data-i18n="pl2a">WhatsApp et Instagram</li><li data-i18n="pl2b">250 conversations par mois</li><li data-i18n="pl2c">Tout ce que contient Essentiel</li><li data-i18n="pl2d">Audit complet et optimisation de votre site actuel</li><li data-i18n="pl2e">Une relance si le client ne répond plus</li><li data-i18n="pl2f">Tableau de suivi de vos contacts</li><li data-i18n="pl2g">2 ajustements par mois</li><li data-i18n="pl2h">Bilan mensuel par email</li>
-    </ul>
+    <ul><li data-i18n="pl2a">WhatsApp et Instagram</li><li data-i18n="pl2b">250 conversations par mois</li><li data-i18n="pl2d">Audit complet et optimisation de votre site actuel</li></ul>
+    <details><summary data-i18n="more2">Tout ce qui est inclus</summary><ul><li data-i18n="pl2c">Tout ce que contient Essentiel</li><li data-i18n="pl2e">Une relance si le client ne répond plus</li><li data-i18n="pl2f">Tableau de suivi de vos contacts</li><li data-i18n="pl2g">2 ajustements par mois</li><li data-i18n="pl2h">Bilan mensuel par email</li></ul></details>
+    <a class="btn mail trial-mail" data-plan="Croissance" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="pick2">Essayer 7 jours</span></a>
    </article>
-   <article class="plan rv" style="--d:.24s">
+   <article class="plan" data-plan="Premium">
     <h3>Premium</h3>
-    <span class="price" data-i18n="pl3p">6 000 MAD</span><span class="once" data-i18n="plOnce3">mise en place, une seule fois</span>
-    <span class="monthly" data-i18n="pl3m">puis 2 500 MAD par mois</span>
-    <ul>
-     <li data-i18n="pl3a">WhatsApp et Instagram</li><li data-i18n="pl3b">500 conversations par mois</li><li data-i18n="pl3c">Tout l'assistant Croissance</li><li data-i18n="pl3d">Audit complet et nouveau site : biens, filtres, bouton WhatsApp sur chaque bien</li><li data-i18n="pl3e">4 ajustements par mois</li><li data-i18n="pl3f">Bilan mensuel par email et appel de 30 minutes</li>
-    </ul>
+    <span class="price" data-i18n="pl3p">5 000 MAD</span><span class="once" data-i18n="plOnce3">mise en place, une seule fois</span>
+    <span class="monthly" data-i18n="pl3m">puis 3 000 MAD par mois</span>
+    <ul><li data-i18n="pl3a">WhatsApp et Instagram</li><li data-i18n="pl3b">500 conversations par mois</li><li data-i18n="pl3d">Audit complet et nouveau site : biens, filtres, bouton WhatsApp sur chaque bien</li></ul>
+    <details><summary data-i18n="more3">Tout ce qui est inclus</summary><ul><li data-i18n="pl3c">Tout l'assistant Croissance</li><li data-i18n="pl3e">4 ajustements par mois</li><li data-i18n="pl3f">Bilan mensuel par email et appel de 30 minutes</li></ul></details>
+    <a class="btn mail trial-mail" data-plan="Premium" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="pick3">Essayer 7 jours</span></a>
    </article>
   </div>
-  <div class="terms rv">
-   <h3 data-i18n="prTermsT">Conditions</h3>
+  <canvas class="sea" id="sea" aria-hidden="true"></canvas>
+  <details class="terms"><summary data-i18n="prTermsT">Conditions</summary>
    <div class="cols">
     <p data-i18n="tc1">La mise en place n'est facturée que si vous continuez après l'essai. Le travail sur le site commence après votre choix.</p>
     <p data-i18n="tc2">Suivi mensuel sans engagement : vous pouvez arrêter avant le mois suivant.</p>
@@ -467,50 +580,31 @@ footer .slogan{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;opac
     <p data-i18n="tc6">Les frais éventuels de WhatsApp (Meta) sont réglés par votre agence, sur son propre compte.</p>
     <p data-i18n="tc7">L'assistant est automatique et utilise l'IA. Notre équipe le met en place, le teste et le suit. Un conseiller peut prendre le relais à tout moment.</p>
    </div>
-  </div>
-  <div class="cta rv"><a class="btn mail trial-mail mag" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="prCta">Réservez votre essai offert</span><span class="ar" aria-hidden="true">→</span></a></div>
- </div>
-</section>
-
-<section class="light" id="site-web" style="padding-top:0">
- <div class="wrap web">
-  <div>
-   <p class="kicker rv" data-i18n="wKicker">Votre site web</p>
-   <h2 data-split data-i18n="wTitle">Un site à la hauteur <em>de vos biens.</em></h2>
-  </div>
-  <div class="rv">
-   <p data-i18n="wText">Nous auditons votre site, puis nous l'optimisons ou concevons une nouvelle vitrine : vos biens présentés avec des filtres, un bouton WhatsApp sur chaque annonce. Pour commencer, un bilan offert : trois améliorations rapides et une prochaine étape claire.</p>
-   <p style="margin-top:22px"><a class="textlink mail review-mail" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="wLink">Recevoir mon bilan offert</span><span class="ar" aria-hidden="true">→</span></a></p>
-  </div>
+  </details>
+  <p class="review rv"><span data-i18n="wText">Et votre site web ?</span> <a class="textlink mail review-mail" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="wLink">Recevoir mon bilan offert</span></a></p>
  </div>
 </section>
 
 <section class="light" id="faq" style="padding-top:0">
  <div class="wrap">
-  <p class="kicker rv" data-i18n="fKicker">Questions</p>
   <h2 data-split data-i18n="fTitle">Vos questions, <em>nos réponses.</em></h2>
   <div class="faq">
    <details class="hl rv"><summary data-i18n="q1">L'assistant utilise-t-il l'intelligence artificielle ?</summary><p data-i18n="a1">Oui, et nous le disons clairement. L'assistant rédige ses réponses grâce à l'IA et se présente comme l'assistant automatique de votre agence. Notre équipe le configure, le teste et le suit ; vos conseillers peuvent reprendre la main à tout moment.</p></details>
    <details class="hl rv"><summary data-i18n="q2">Comment connaît-il mes biens et mes horaires ?</summary><p data-i18n="a2">Vous les renseignez dans un tableau en ligne (Google Sheets) : biens, prix, photos, horaires, questions fréquentes. L'assistant le consulte à chaque message : toute modification est prise en compte immédiatement.</p></details>
    <details class="hl rv"><summary data-i18n="q3">Et si un client souhaite parler à un conseiller ?</summary><p data-i18n="a3">L'assistant transmet un résumé de la demande à votre conseiller par email, puis s'efface pour que votre équipe prenne le relais.</p></details>
    <details class="hl rv"><summary data-i18n="q4">Sur quel numéro WhatsApp fonctionne-t-il ?</summary><p data-i18n="a4">Sur un numéro WhatsApp Business de votre agence, relié à votre propre compte Meta. Nous le choisissons ensemble avant l'essai.</p></details>
-   <details class="hl rv"><summary data-i18n="q5">Dans quelles langues répond-il ?</summary><p data-i18n="a5">En français par défaut. Pendant l'essai, nous validons avec vous les langues que parlent réellement vos clients.</p></details>
-   <details class="hl rv"><summary data-i18n="q6">Quel est l'investissement ?</summary><p data-i18n="a6">L'essai de 7 jours est offert. Nos offres et prix sont détaillés <a href="#tarifs">plus haut</a> : la mise en place n'est facturée que si vous continuez après l'essai.</p></details>
    <details class="hl rv"><summary data-i18n="q7">Qu'en est-il des données de mes clients ?</summary><p data-i18n="a7">Elles servent uniquement à répondre et à organiser les visites. Elles ne sont ni vendues ni utilisées à des fins publicitaires, et chaque client peut écrire STOP à tout moment. Tous les détails dans notre <a href="privacy.html">politique de confidentialité</a>.</p></details>
   </div>
  </div>
 </section>
 
-<section class="dark final" id="contact">
- <div class="wrap">
-  <p class="kicker rv" data-i18n="cKicker">Contact</p>
+<section class="dark final shot" id="contact">
+ <div class="photo p-family" aria-hidden="true"><img src="assets/people-family-900.jpg" srcset="assets/people-family-900.jpg 900w, assets/people-family-1700.jpg 1700w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+ <div class="wrap duo">
+  <div>
   <h2 data-split data-i18n="cTitle">Ne laissez plus aucun client <em>sans réponse.</em></h2>
-  <p class="lead rv" data-i18n="cLead">Écrivez-nous. Nous préparons votre essai de 7 jours, configuré avec vos propres biens.</p>
-  <div class="cta rv"><a class="btn mail trial-mail mag" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="cBtn">Réservez votre essai par email</span><span class="ar" aria-hidden="true">→</span></a></div>
-  <div class="contact rv">
-   <a class="mail" href="mailto:hello.betterbusiness@gmail.com">hello.betterbusiness@gmail.com</a>
-   <a class="wa" href="#contact" rel="noopener"><span>WhatsApp</span></a>
-   <a href="https://www.instagram.com/_betterbusiness/" rel="noopener" target="_blank">Instagram @_betterbusiness</a>
+  <div class="cta rv"><a class="btn mail trial-mail mag" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="cBtn">Réservez sur WhatsApp</span></a><a class="btn ghost em" href="mailto:hello.betterbusiness@gmail.com"><span>Email</span></a></div>
+   <p class="addr rv">hello.betterbusiness@gmail.com</p>
   </div>
  </div>
 </section>
@@ -523,12 +617,13 @@ footer .slogan{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;opac
   <div class="foot">
    <a href="privacy.html" data-i18n="privacy">Confidentialité</a>
    <a href="https://www.instagram.com/_betterbusiness/" rel="noopener" target="_blank">Instagram</a>
+   <span data-i18n="made">Photos : Pexels, Unsplash. Accueil : IA</span>
    <span>© <span id="yr">2026</span> Better Business</span>
   </div>
  </div>
 </footer>
 
-<div class="mcta" id="mcta"><a class="btn mail trial-mail" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="mcta">Réservez votre essai offert</span><span class="ar" aria-hidden="true">→</span></a></div>
+<div class="mcta" id="mcta"><a class="btn mail trial-mail" href="mailto:hello.betterbusiness@gmail.com"><span data-i18n="mcta">Réservez votre essai offert</span></a></div>
 
 <script>
 {
@@ -580,7 +675,7 @@ const EN = {
  nav5:"Pricing", prKicker:"Plans and pricing", prTitle:"Reply to your clients fast <em>and book their visits.</em>",
  prFreeT:"Before you choose, it's free", prFree:"A review of your website and your messages, then a 7-day trial of the assistant with your properties.",
  plRec:"Recommended", plOnce1:"set-up, one time only", plOnce2:"set-up, one time only", plOnce3:"set-up, one time only",
- pl1p:"1,500 MAD", pl1m:"then 1,500 MAD per month", pl2p:"3,000 MAD", pl2m:"then 2,000 MAD per month", pl3p:"6,000 MAD", pl3m:"then 2,500 MAD per month",
+ pl1p:"1,000 MAD", pl1m:"then 1,500 MAD per month", pl2p:"2,000 MAD", pl2m:"then 2,000 MAD per month", pl3p:"5,000 MAD", pl3m:"then 3,000 MAD per month",
  pl1a:"WhatsApp or Instagram", pl1b:"100 conversations per month", pl1c:"Immediate reply, 24/7", pl1d:"Matching properties sent", pl1e:"Visits booked", pl1f:"Hand-over to an adviser", pl1g:"1 adjustment per month", pl1h:"Monthly report by email",
  pl2a:"WhatsApp and Instagram", pl2b:"250 conversations per month", pl2c:"Everything in Essentiel", pl2d:"Full audit and optimisation of your current website", pl2e:"A follow-up if the client stops replying", pl2f:"Tracking sheet of your contacts", pl2g:"2 adjustments per month", pl2h:"Monthly report by email",
  pl3a:"WhatsApp and Instagram", pl3b:"500 conversations per month", pl3c:"The full Croissance assistant", pl3d:"Full audit and a new website: properties, filters, a WhatsApp button on every property", pl3e:"4 adjustments per month", pl3f:"Monthly report by email and a 30-minute call",
@@ -594,6 +689,16 @@ const EN = {
  tc7:"The assistant is automatic and uses AI. Our team sets it up, tests it and monitors it. An adviser can take over at any time.",
  prCta:"Book your free trial"
 };
+Object.assign(EN, {
+ feel:"You don't sell walls. <em>You offer a home.</em>", cBtn:"Book on WhatsApp",
+ heroLead:"A WhatsApp and Instagram assistant that replies, suggests your properties and books the visits.", ctaDemo:"Watch the demo", heroNote:"7 days free, no commitment.",
+ pLead:"In the evening and at weekends, the agency is closed. The messages keep arriving.",
+ s1t:"It replies", s1:"In under a minute.", s2t:"It suggests", s2:"Your matching properties.", s3t:"It books", s3:"The visit, in your available times.",
+ hAside:"Your advisers take over whenever they wish.", vidCap:"Demo: fictional agency and properties, sped-up exchange. Video in French.",
+ tTitle:"Try it <em>on your own properties.</em>", t1:"We set it up for you.", t2:"You approve before it goes live.", t3:"You judge, then you decide.",
+ prTitle:"Choose <em>your plan.</em>", prFree:"The 7-day trial is free. You choose afterwards.", more1:"Everything included", more2:"Everything included", more3:"Everything included",
+ pick1:"Try it for 7 days", pick2:"Try it for 7 days", pick3:"Try it for 7 days", wText:"And your website?", wLink:"Get my free review", made:"Photos: Pexels, Unsplash. Cover: AI"
+});
 const META = {
  fr:{title:document.title, desc:document.querySelector('meta[name=description]').content},
  en:{title:"Better Business | Tailored WhatsApp and Instagram assistant for real estate agencies", desc:"Better Business designs a tailored WhatsApp and Instagram assistant for real estate agencies in Morocco: replies in under a minute, matching properties, visits booked. Free 7-day trial."}
@@ -605,10 +710,6 @@ const MAIL = {
  en:{trial:["Free trial request (7 days)","Hello,\n\nWe would like to try the assistant for 7 days.\n\nAgency:\nCity:\nPhone:\n\nKind regards."],
      review:["Complimentary website review request","Hello,\n\nWe would like to receive the complimentary review of our website.\n\nAgency:\nWebsite:\n\nKind regards."],
      plain:["Enquiry from the website",""]}
-};
-const BAND = {
- fr:["Réponse immédiate","Projet qualifié","Biens sur mesure","Visites réservées","24h/24","WhatsApp","Instagram","Conseiller informé"],
- en:["Instant reply","Qualified project","Tailored matches","Visits booked","24/7","WhatsApp","Instagram","Adviser informed"]
 };
 const CHAT = {
  fr:[["c","Bonjour, je veux acheter un appartement à Agadir, 2 chambres, 650 000 DH"],
@@ -662,8 +763,7 @@ function split(el){
  });
  walk(el); words.forEach((s, i) => s.style.setProperty('--i', i));
 }
-function mailto(kind){ const [s, b] = MAIL[lang][kind]; return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(s) + (b ? '&body=' + encodeURIComponent(b) : ''); }
-function band(){ const t = BAND[lang].map(x => '<span>' + x + '</span>').join(''); $('mq').innerHTML = t + t; }
+function mailto(kind, plan){ let [s, b] = MAIL[lang][kind]; b = b || (lang === 'en' ? 'Hello, I have a question about your assistant.' : 'Bonjour, j\'ai une question sur votre assistant.'); if (plan) b = b.replace('7 jours.', '7 jours (formule ' + plan + ').').replace('7 days.', '7 days (' + plan + ' plan).'); return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(b); }
 
 function setLang(l){
  lang = l; const D = l === 'en' ? EN : FR;
@@ -674,8 +774,10 @@ function setLang(l){
  document.querySelectorAll('[data-split]').forEach(split);
  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
  document.title = META[l].title; document.querySelector('meta[name=description]').content = META[l].desc;
- document.querySelectorAll('a.mail').forEach(a => a.href = mailto(a.classList.contains('trial-mail') ? 'trial' : a.classList.contains('review-mail') ? 'review' : 'plain'));
- band(); setPause();
+ document.querySelectorAll('a.mail').forEach(a => a.href = mailto(a.classList.contains('trial-mail') ? 'trial' : a.classList.contains('review-mail') ? 'review' : 'plain', a.dataset.plan));
+ document.querySelectorAll('a.mail').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+ document.querySelectorAll('a.em').forEach(a => { const [s, b] = MAIL[lang].trial; if (fine) { a.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + EMAIL + '&su=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b); a.target = '_blank'; a.rel = 'noopener'; } else a.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b); });
+ setPause();
  try { localStorage.setItem('bb-lang', l); } catch (e) {}
  if (!paused) startChat();
 }
@@ -692,8 +794,8 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll('.rv,[data-split]').forEach(e => io.observe(e));
 
 // ---- scroll-driven motion (one rAF loop, eased) ----
-const nav = $('nav'), prog = $('prog'), mq = $('mq'), mcta = $('mcta'), fill = $('fill'), stepsWrap = $('stepsWrap');
-const steps = [...document.querySelectorAll('#steps li')], pars = [...document.querySelectorAll('[data-par]')];
+const nav = $('nav'), prog = $('prog'), mcta = $('mcta');
+const pars = [...document.querySelectorAll('[data-par]')];
 const hero = $('top'), contact = $('contact');
 let smooth = scrollY, lastY = scrollY, running = false;
 function update(){
@@ -706,13 +808,8 @@ function update(){
  const cTop = contact.getBoundingClientRect().top;
  mcta.classList.toggle('show', y > hero.offsetHeight * .75 && cTop > vh * .9);
  if (!reduce) {
-  const half = mq.scrollWidth / 2 || 1;
-  mq.style.transform = 'translate3d(' + (-((smooth * .45) % half)) + 'px,0,0)';
   pars.forEach(el => { const r = el.parentElement.getBoundingClientRect(); const k = parseFloat(el.dataset.par); el.style.transform = 'translate3d(0,' + ((r.top + r.height / 2 - vh / 2) * k).toFixed(1) + 'px,0)'; });
  }
- const r = stepsWrap.getBoundingClientRect(), line = vh * .62;
- fill.style.transform = 'scaleY(' + Math.min(1, Math.max(0, (line - r.top - 30) / (r.height - 60))) + ')';
- steps.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top + 40 < line));
  if (Math.abs(y - smooth) > .5) requestAnimationFrame(update); else running = false;
 }
 const kick = () => { if (!running) { running = true; requestAnimationFrame(update); } };
@@ -803,6 +900,77 @@ $('yr').textContent = new Date().getFullYear();
 let saved = null; try { saved = localStorage.getItem('bb-lang'); } catch (e) {}
 const q = new URLSearchParams(location.search).get('lang');
 setLang(q === 'en' || q === 'fr' ? q : saved === 'en' ? 'en' : 'fr');
+
+// ---- 3D objects: 20 angles each, turned by the scroll; nothing runs when the page is still ----
+(() => {
+ const size = innerWidth >= 900 && devicePixelRatio * innerWidth > 900 ? 'l' : 's';
+ const L = [...document.querySelectorAll('.obj')].map((el, i) => ({el, pic: el.querySelector('i'), n: el.dataset.obj, f: 9, sh: -1, y: 0, vy: 0, r: 0, vr: 0, kick: 0, see: false, src: '', side: i % 2 ? 1 : -1}));
+ let raf = 0, last = 0, lastS = scrollY, wind = 0;
+ function load(o){ const src = 'assets/3d-' + o.n + (o.n === 'sign' && lang === 'en' ? '-en' : '') + '-' + size + '.webp'; if (o.src === src) return; o.src = src; const im = new Image(); im.onload = () => { if (o.src === src) o.pic.style.backgroundImage = 'url(' + src + ')'; }; im.src = src; }
+ function show(o){ const n = Math.max(0, Math.min(19, Math.round(o.f))); if (n !== o.sh) { o.sh = n; o.pic.style.backgroundPosition = (n % 5) * 25 + '% ' + (n / 5 | 0) * 100 / 3 + '%'; } }
+ function loop(now){
+  const d = Math.min(.05, (now - last) / 1000 || .016), s = scrollY, vh = innerHeight; last = now; let moving = false;
+  wind += (Math.max(-1, Math.min(1, (s - lastS) / 45)) - wind) * (1 - Math.exp(-d * 9)); lastS = s;
+  L.forEach(o => { if (!o.see) return; const r = o.el.parentElement.getBoundingClientRect(), p = (r.top + r.height / 2) / vh, k = 1 - Math.max(-.1, Math.min(1.1, p));
+   o.kick *= Math.exp(-d * 1.6); const want = k * 21 - 1 + Math.sin(o.kick * 5) * 6 * Math.min(1, o.kick), df = Math.max(0, Math.min(19, want)) - o.f; o.f += df * (1 - Math.exp(-d * 7));
+   const h = d / 2; for (let i = 0; i < 2; i++) { o.vy += ((wind * -34 - o.y) * 70 - o.vy * 9) * h; o.y += o.vy * h; o.vr += ((wind * 9 * o.side - o.r) * 60 - o.vr * 7) * h; o.r += o.vr * h; }
+   o.el.style.transform = 'translate3d(0,' + (o.y + (p - .5) * 46).toFixed(1) + 'px,0) rotate(' + o.r.toFixed(2) + 'deg)'; show(o);
+   if (Math.abs(df) > .05 || Math.abs(o.vy) > .6 || Math.abs(o.vr) > .2 || Math.abs(wind) > .01 || o.kick > .03) moving = true; });
+  raf = moving ? requestAnimationFrame(loop) : 0;
+ }
+ const wake = () => { if (!raf && !reduce) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+ const near = new IntersectionObserver(es => es.forEach(e => { const o = L.find(x => x.el === e.target); if (e.isIntersecting) { load(o); o.near = true; } }), {rootMargin: '800px 0px'});
+ const seen = new IntersectionObserver(es => es.forEach(e => { const o = L.find(x => x.el === e.target); o.see = e.isIntersecting; o.el.classList.toggle('see', o.see); wake(); }), {rootMargin: '80px 0px'});
+ L.forEach(o => { show(o); near.observe(o.el); seen.observe(o.el); o.el.addEventListener('pointerdown', () => { o.kick = 1.6; o.vy -= 260; o.vr += 60 * o.side; wake(); }); });
+ addEventListener('scroll', wake, {passive: true}); addEventListener('resize', wake);
+ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => L.forEach(o => { if (o.near) load(o); })));
+})();
+// ---- flying price cards over a liquid surface ----
+(() => {
+ const cards = [...document.querySelectorAll('.plan')], cv = $('sea'), g = cv.getContext('2d'), N = 60, hh = new Float32Array(N), vv = new Float32Array(N);
+ let W = 0, H = 170, t = 0, last = 0, on = false, raf = 0, lastS = scrollY, wind = 0, px = null, pick = -1;
+ const wide = () => innerWidth >= 900;
+ const S = cards.map((el, i) => ({el, i, y: 260, vy: 0, rx: 24, vrx: 0, ry: (i - 1) * -34, vry: 0, z: .9, vz: 0, tx: 0, ty: 0, hot: false, on: false, wait: 0}));
+ const spring = (s, k, v, to, K, C, dt) => { s[v] += ((to - s[k]) * K - s[v] * C) * dt; s[k] += s[v] * dt; };
+ const push = (x, f) => { const c = x * (N - 1); for (let i = Math.max(1, c - 8 | 0); i < Math.min(N - 1, c + 8); i++) vv[i] += f * Math.exp(-((i - c) ** 2) / 12); };
+ function fit(){ W = cv.clientWidth; const d = wide() ? Math.min(2, devicePixelRatio || 1) : 1; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+ function step(dt){
+  t += dt; const s = scrollY; wind += (Math.max(-1, Math.min(1, (s - lastS) / 60)) - wind) * (1 - Math.exp(-dt * 8)); lastS = s;
+  for (let i = 1; i < N - 1; i++) vv[i] += (420 * (hh[i - 1] + hh[i + 1] - 2 * hh[i]) - 14 * hh[i] - 2.4 * vv[i]) * dt;
+  for (let i = 1; i < N - 1; i++) hh[i] += vv[i] * dt;
+  S.forEach(c => {
+   if (!c.on) return; if (c.wait > 0) { c.wait -= dt; return; }
+   const calm = c.hot || c.i === pick ? .25 : 1, amp = wide() ? 9 : 5, was = c.y;
+   spring(c, 'y', 'vy', Math.sin(t * 1.1 + c.i * 1.9) * amp * calm - (c.hot ? 14 : c.i === pick ? 10 : 0), 38, 8.5, dt);
+   spring(c, 'rx', 'vrx', c.hot ? c.tx : Math.sin(t * .8 + c.i * 1.3) * 1.6 * calm - wind * 7, 60, 9, dt);
+   spring(c, 'ry', 'vry', c.hot ? c.ty : Math.sin(t * .7 + c.i * 2.1) * 2.4 * calm + (wide() ? (1 - c.i) * 5 : wind * (c.i % 2 ? 5 : -5)), 60, 9, dt);
+   spring(c, 'z', 'vz', c.i === pick ? 1.03 : 1, 90, 12, dt);
+   c.el.style.transform = 'translate3d(0,' + c.y.toFixed(2) + 'px,0) rotateX(' + c.rx.toFixed(2) + 'deg) rotateY(' + c.ry.toFixed(2) + 'deg) scale(' + c.z.toFixed(4) + ')';
+   if (c.el.style.opacity !== '1') c.el.style.opacity = Math.min(1, Math.max(0, 1 - c.y / 260)) > .97 ? '1' : Math.max(0, 1 - c.y / 260).toFixed(2);
+   if (wide()) push((c.i + .5) / 3, (c.y - was) * -.9);
+  });
+ }
+ function draw(){
+  g.clearRect(0, 0, W, H); const M = wide() ? 72 : 32, f1 = wide() ? 8 : 4;
+  const bump = x => { const p = Math.min(N - 1.001, x * (N - 1)), i = p | 0; return hh[i] + (hh[i + 1] - hh[i]) * (p - i); };
+  [['149,177,128', .55], ['98,140,108', .42], ['21,67,56', .45]].forEach(([c, a], k) => { g.beginPath(); for (let i = 0; i <= M; i++) { const x = i / M; g[i ? 'lineTo' : 'moveTo'](x * W, 62 + k * 15 + Math.sin(x * f1 - t * .8 + k * 1.3) * 8 + Math.sin(x * f1 * 1.9 - t * 1.3 + k * 2) * 3 + bump(x) * (1 - k * .25)); } g.lineTo(W, H); g.lineTo(0, H); g.closePath(); const f = g.createLinearGradient(0, 50, 0, H); f.addColorStop(0, 'rgba(' + c + ',' + a + ')'); f.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = f; g.fill(); });
+ }
+ function loop(now){ raf = 0; if (!on) return; let d = Math.min(.1, (now - last) / 1000 || .016); last = now; while (d > .001) { const q = Math.min(.033, d); step(q); d -= q; } draw(); raf = requestAnimationFrame(loop); }
+ function choose(i){ pick = i; cards.forEach((c, k) => c.classList.toggle('on', k === i)); S[i].vy -= 130; push((i + .5) / 3, 120); }
+ cards.forEach((c, i) => {
+  c.addEventListener('click', e => { if (!e.target.closest('summary')) choose(i); });
+  if (!fine || reduce) return;
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; S[i].hot = true; S[i].tx = (.5 - y) * 9; S[i].ty = (x - .5) * 12; c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%'); });
+  c.addEventListener('pointerleave', () => { S[i].hot = false; });
+ });
+ if (reduce) { fit(); draw(); addEventListener('resize', () => { fit(); draw(); }); return; }
+ cards.forEach(c => { c.style.opacity = '0'; });
+ const enter = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const s = S[cards.indexOf(e.target)]; s.on = true; s.wait = wide() ? s.i * .14 : 0; enter.unobserve(e.target); }), {rootMargin: '0px 0px -6% 0px'});
+ cards.forEach(c => enter.observe(c));
+ new IntersectionObserver(es => { on = es[0].isIntersecting; if (!on) return; if (W !== cv.clientWidth) fit(); last = performance.now(); lastS = scrollY; if (!raf) raf = requestAnimationFrame(loop); }).observe($('tarifs'));
+ addEventListener('resize', () => { if (cv.clientWidth !== W) fit(); });
+ cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); if (px !== null) push((e.clientX - r.left) / r.width, Math.max(-40, Math.min(40, (e.clientX - px) * 1.5))); px = e.clientX; }, {passive: true});
+})();
 }
 </script>
 </body>
