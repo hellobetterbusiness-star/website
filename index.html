@@ -60,7 +60,23 @@ h2{font-size:clamp(33px,5vw,56px)}
 .top .wrap{display:flex;align-items:center;gap:26px;height:68px}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-height:44px;text-decoration:none;font:400 19px "Playfair Display",Georgia,serif;white-space:nowrap}
 .brand img{height:30px;width:auto}
-.top nav{display:flex;gap:28px;font-size:15px}@media (max-width:899px){.top .wrap{gap:14px}.top nav a:not(.p){display:none}}@media (max-width:379px){.top .wrap{gap:8px;padding:0 16px}.brand{gap:8px;font-size:16px}.top nav{font-size:14px}}.top nav a{display:flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;text-decoration:none}
+.top nav{display:flex;gap:28px;font-size:15px}@media (max-width:899px){.top .wrap{gap:14px}html:not(.js) .top nav a:not(.p){display:none}}@media (max-width:379px){.top .wrap{gap:8px;padding:0 16px}.brand{gap:8px;font-size:16px}.top nav{font-size:14px}}.top nav a{display:flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;text-decoration:none}
+@media (max-width:339px){.top .wrap{gap:4px;padding:0 12px}.brand{gap:6px;font-size:15px}.brand img{height:26px}}
+/* the chosen option turns white, the others go into the shadow (founder 2026-12-26) */
+.top nav a{transition:color .3s ease,background-color .3s ease}
+@media (min-width:900px){.top nav.picked a{color:rgba(244,246,240,.64)}.top nav.picked a[aria-current]{color:#fff;box-shadow:inset 0 -2px 0 -0px var(--sage)}}
+/* phones: one menu button, all the sections in the order of the page (founder 2026-12-26) */
+.burger{display:none}
+@media (max-width:899px){
+ .js .burger{all:unset;box-sizing:border-box;order:3;position:relative;display:block;width:46px;height:46px;margin-right:-6px;cursor:pointer;-webkit-tap-highlight-color:transparent}.js .top .lang{order:2}.js .burger:focus-visible{outline:3px solid var(--light);outline-offset:-2px;border-radius:12px}
+ .burger i{position:absolute;left:11px;width:24px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s var(--ease),opacity .2s}.burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:22px}.burger i:nth-child(3){top:29px}
+ .open-menu .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}.open-menu .burger i:nth-child(2){opacity:0}.open-menu .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ .js .top nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:4px 22px 22px;max-height:calc(100svh - 68px);overflow:auto;overscroll-behavior:contain;background:var(--dark);border-radius:0 0 26px 26px;box-shadow:0 30px 40px -20px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s ease,transform .4s var(--ease),visibility 0s .25s}
+ .js .top nav a{justify-content:center;min-height:58px;font:400 24px "Playfair Display",Georgia,serif}.js .top nav a+a{border-top:1px solid rgba(149,177,128,.35)}
+ .js .top nav.picked a{color:rgba(244,246,240,.6)}.js .top nav.picked a[aria-current]{background:var(--light);color:var(--dark);border-color:transparent;border-radius:16px}.js .top nav.picked a[aria-current]+a{border-color:transparent}
+ .js .open-menu nav{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .4s var(--ease)}
+ .top.open-menu::before{opacity:1}.top::after{content:"";position:fixed;inset:0;z-index:-2;background:rgba(21,67,56,.6);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}.top.open-menu::after{opacity:1;visibility:visible;transition:opacity .3s ease}
+}
 @media (hover:hover){.top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--sage)}}
 .lang{display:flex;border:1px solid rgba(149,177,128,.6);border-radius:14px;overflow:hidden;font-size:12px;font-weight:500;letter-spacing:1.5px}
 .lang button{all:unset;cursor:pointer;display:grid;place-items:center;min-width:44px;height:44px;transition:background-color .3s,color .3s}
@@ -221,7 +237,8 @@ footer a,footer button{display:inline-flex;align-items:center;min-height:44px;fo
 <a class="skip" href="#main" data-t="skip">Aller au contenu</a>
 <header class="top" id="nav"><div class="wrap">
  <a class="brand" href="#top"><img src="assets/bb-monogram-on-dark.png" alt="" width="515" height="480"><span>Better Business</span></a>
- <nav aria-label="Menu"><a href="#role" data-t="nRole">Ce qu'il fait</a><a href="#demo" data-t="nDemo">Démo</a><a class="p" href="#tarifs" data-t="nPrice">Tarifs</a><a href="#faq" data-t="nFaq">Questions</a><a href="#contact" data-t="nContact">Contact</a></nav>
+ <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+ <nav id="menu" aria-label="Menu"><a href="#role" data-t="nRole">Ce qu'il fait</a><a href="#demo" data-t="nDemo">Démo</a><a class="p" href="#tarifs" data-t="nPrice">Tarifs</a><a href="#faq" data-t="nFaq">Questions</a><a href="#contact" data-t="nContact">Contact</a></nav>
  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true" lang="fr">FR</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div>
 </div></header>
 
@@ -391,6 +408,18 @@ footer a,footer button{display:inline-flex;align-items:center;min-height:44px;fo
  new IntersectionObserver(e => { demoIn = e[0].isIntersecting; bar(); }, { rootMargin: '-40% 0px -40% 0px' }).observe($('demo'));
  new IntersectionObserver(e => { cardsIn = e[0].isIntersecting; bar(); }, { rootMargin: '-40% 0px -40% 0px' }).observe($('tarifs'));
  new IntersectionObserver(e => { roleIn = e[0].isIntersecting; bar(); }, { rootMargin: '-40% 0px -40% 0px' }).observe($('role'));
+
+ // phones: the menu button; a link, a tap outside, Escape or a wider screen closes it
+ const head = $('nav'), burger = $('burger'), menu = on => { head.classList.toggle('open-menu', on); burger.setAttribute('aria-expanded', on); };
+ burger.addEventListener('click', () => menu(!head.classList.contains('open-menu'))); 
+ // the option of the section on screen is marked; after a click it is marked at once and stays until the page arrives
+ const opts = all('#menu a'); let hold = 0; const mark = h => { $('menu').classList.toggle('picked', !!h); opts.forEach(a => a.hash === h ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+ const here = () => { const m = innerHeight / 2; let h = ''; for (const a of opts) if (document.querySelector(a.hash).getBoundingClientRect().top <= m) h = a.hash; mark(h); };
+ const settle = () => { clearTimeout(hold); hold = setTimeout(() => { hold = 0; here(); }, 160); };
+ $('menu').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; mark(a.hash); clearTimeout(hold); hold = setTimeout(settle, 900); setTimeout(() => menu(false), 320); });
+ const watch = new IntersectionObserver(() => { if (!hold) here(); }, { rootMargin: '-50% 0px -50% 0px' }); [$('top'), ...opts.map(a => document.querySelector(a.hash))].forEach(s => watch.observe(s)); addEventListener('scroll', () => { if (hold) settle(); }, { passive: true });
+ document.addEventListener('click', e => { if (head.classList.contains('open-menu') && !e.target.closest('#menu,#burger,.lang')) { menu(false); if (!e.target.closest('.top a')) e.preventDefault(); } }, true);
+ document.addEventListener('keydown', e => { if (e.key === 'Escape' && head.classList.contains('open-menu')) { menu(false); burger.focus(); } }); matchMedia('(min-width:900px)').addEventListener('change', () => menu(false));
 
  // terms: open from the footer; the button, Escape or a tap outside closes them
  const box2 = $('terms'); $('termsOpen').addEventListener('click', () => { box2.showModal(); box2.scrollTop = 0; }); $('termsClose').addEventListener('click', () => box2.close());
